@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility scan: Accordion</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;color:#1a1a1a;background:#fff;max-width:60rem;margin:0 auto;padding:1rem 1.25rem 4rem}
+a{color:#0b3d91}h1{font-size:1.7rem}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.1rem;margin:.2rem 0}
+.meta{color:#4a4a4a;font-size:.95rem;margin-top:-.5rem}
+.sum{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sum li{border:2px solid #1a1a1a;border-radius:6px;padding:.4rem .8rem}
+.f{border:1px solid #767676;border-left-width:8px;border-radius:6px;padding:.75rem 1rem;margin:1rem 0}
+.fail{border-left-color:#a4001f}.obs{border-left-color:#8a4b00}.rev{border-left-color:#0b3d91}.rep{border-left-color:#5b3a99}
+.b{font-weight:700}pre{background:#f1f1f1;padding:.6rem;overflow-x:auto;white-space:pre-wrap;border-radius:4px}
+dt{font-weight:700;margin-top:.6rem}dd{margin:0}summary{cursor:pointer;font-weight:600;padding:.3rem 0}
+.note{background:#f6f3e4;border:1px solid #8a7a2e;padding:.6rem .9rem;border-radius:6px}table{border-collapse:collapse}th,td{border:1px solid #767676;padding:.3rem .6rem;text-align:left}
+:focus-visible{outline:3px solid #0b3d91;outline-offset:2px}</style>
+</head>
+<body>
+<main>
+<h1>Accessibility scan: Accordion</h1>
+<p class="meta">Engine: axe-core 4.10.2 &middot; Route: <code>#/disclosure/accordion</code> &middot; State evaluated: all sections closed, then section 1 open</p>
+<ul class="sum">
+<li>Violations: <b>0</b></li>
+<li>Incomplete: <b>1</b></li>
+<li>Passes: <b>28</b></li>
+</ul>
+<h2>Violations (0)</h2>
+<p>None detected.</p>
+<h2>Incomplete (1)</h2>
+<div class="f">
+<h3>color-contrast (impact: serious)</h3>
+<p>Elements must meet minimum color contrast ratio thresholds. Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</p>
+<p>Tags: cat.color, wcag2aa, wcag143, TTv5, TT13.c, EN-301-549, EN-9.1.4.3, ACT</p>
+<pre>&lt;span aria-hidden=&quot;true&quot;&gt;← &lt;/span&gt;</pre>
+<pre>Fix any of the following:
+  Element content contains only non-text characters</pre>
+<p><a href="https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI">https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI</a></p>
+</div>
+</main>
+</body>
+</html>

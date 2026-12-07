@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility report: Accordion</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;color:#1a1a1a;background:#fff;max-width:60rem;margin:0 auto;padding:1rem 1.25rem 4rem}
+a{color:#0b3d91}h1{font-size:1.7rem}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.1rem;margin:.2rem 0}
+.meta{color:#4a4a4a;font-size:.95rem;margin-top:-.5rem}
+.sum{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sum li{border:2px solid #1a1a1a;border-radius:6px;padding:.4rem .8rem}
+.f{border:1px solid #767676;border-left-width:8px;border-radius:6px;padding:.75rem 1rem;margin:1rem 0}
+.fail{border-left-color:#a4001f}.obs{border-left-color:#8a4b00}.rev{border-left-color:#0b3d91}.rep{border-left-color:#5b3a99}
+.b{font-weight:700;margin:0 0 .25rem}pre{background:#f1f1f1;padding:.6rem;overflow-x:auto;white-space:pre-wrap;border-radius:4px;margin:.4rem 0}
+dt{font-weight:700;margin-top:.6rem}dd{margin:0}summary{cursor:pointer;font-weight:600;padding:.3rem 0}
+.note{background:#f6f3e4;border:1px solid #8a7a2e;padding:.6rem .9rem;border-radius:6px}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{border:1px solid #767676;padding:.5rem .75rem;text-align:left}th{background:#f5f5f5}
+:focus-visible{outline:3px solid #0b3d91;outline-offset:2px}</style>
+</head>
+<body>
+<main>
+<h1>Accessibility report: Accordion</h1>
+<p class="meta">Target route: <code>#/disclosure/accordion</code> &middot; Pipeline: axe-core 4.10.2 + Playwright Transition Runner &middot; States evaluated: all sections closed, then section 1 expanded</p>
+<h2>Summary</h2>
+<ul class="sum">
+<li>Failed (automated DOM scan): <b>0</b></li>
+<li>Failed (state &amp; transition check): <b>1</b></li>
+<li>Needs human review: <b>0</b></li>
+</ul>
+<p>Select "Show full detail" under any finding to view diagnostic evidence, affected markup, and an example fix.</p>
+<h2>Findings</h2>
+<section class="f obs">
+<p class="b">Failed (state &amp; transition check) &middot; Severity: Critical</p>
+<h3>Section headers cannot be reached or operated with the keyboard, and do not expose open or closed state</h3>
+<p><b>Who is affected:</b> Keyboard-only users cannot expand or collapse any FAQ section. Screen reader users are not informed that the headers are interactive buttons or whether a section is currently expanded.</p>
+<p><b>Standard:</b> <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">WCAG 2.1.1 Keyboard</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html">WCAG 4.1.2 Name, Role, Value</a></p>
+<details>
+<summary>Show full detail</summary>
+<dl>
+<dt>Test action</dt>
+<dd>Executed sequential keyboard navigation (Tab) across the page, then triggered section expansion via pointer click and compared before/after accessibility tree states.</dd>
+<dt>Expected behavior</dt>
+<dd>Each accordion header is reachable via Tab, toggles via Enter and Space, and exposes a button role with an <code>aria-expanded</code> attribute that changes from <code>"false"</code> to <code>"true"</code> when opened.</dd>
+<dt>Actual behavior</dt>
+<dd>Tab navigation skipped all accordion headers because they are built with non-focusable <code>&lt;div&gt;</code> elements lacking a button role. When opened via pointer click, the content panel changed to <code>display: block</code>, but no expanded state was exposed in the accessibility tree. Static DOM scans reported 0 violations in both closed and open states.</dd>
+<dt>Expected screen reader speech</dt>
+<dd><code>"What is NVDA?, button, collapsed"</code> &rarr; <code>"expanded"</code> upon activation (inferred from accessibility tree)</dd>
+<dt>Affected element</dt>
+<dd><pre>&lt;div class="accordion-header" data-testid="trigger"&gt;What is NVDA?&lt;/div&gt;</pre></dd>
+<dt>Suggested fix (example)</dt>
+<dd>Replace each header <code>&lt;div&gt;</code> with a native <code>&lt;button type="button" aria-expanded="false" aria-controls="panel-1"&gt;</code> and update <code>aria-expanded</code> to <code>"true"</code> when the panel opens.</dd>
+<dt>Detection source</dt>
+<dd>Automated E2E transition check: Playwright keyboard focus sweep and disclosure-state diff (static axe-core scan reported 0 violations because generic <code>&lt;div&gt;</code> elements do not trigger ARIA widget rules).</dd>
+</dl>
+</details>
+</section>
+<h2>Pipeline coverage and automated testing limits</h2>
+<div class="note">
+<p><b>A report with zero automated failures does not guarantee the page is accessible.</b> Automated checks evaluate programmatic rules and state transitions, while human judgment is required to verify meaning and assistive technology usability.</p>
+<ul>
+<li><b>Static DOM analysis:</b> axe-core 4.10.2 scanned the rendered DOM in each reached application state.</li>
+<li><b>State &amp; transition checks:</b> Playwright executed keyboard interactions (Tab, Enter, Space, Escape) and evaluated focus management and ARIA state changes across transitions.</li>
+<li><b>Screen reader speech:</b> Expected announcements are inferred from the browser accessibility tree; live screen reader audio (e.g., NVDA) was not recorded in this headless run.</li>
+<li><b>Filtered noise:</b> Inconclusive static items on decorative <code>aria-hidden="true"</code> glyphs were suppressed from actionable findings.</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
