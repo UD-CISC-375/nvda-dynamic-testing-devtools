@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility report: Modal dialog</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;color:#1a1a1a;background:#fff;max-width:60rem;margin:0 auto;padding:1rem 1.25rem 4rem}
+a{color:#0b3d91}h1{font-size:1.7rem}h2{font-size:1.3rem;margin-top:2rem}h3{font-size:1.1rem;margin:.2rem 0}
+.meta{color:#4a4a4a;font-size:.95rem;margin-top:-.5rem}
+.sum{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sum li{border:2px solid #1a1a1a;border-radius:6px;padding:.4rem .8rem}
+.f{border:1px solid #767676;border-left-width:8px;border-radius:6px;padding:.75rem 1rem;margin:1rem 0}
+.fail{border-left-color:#a4001f}.obs{border-left-color:#8a4b00}.rev{border-left-color:#0b3d91}.rep{border-left-color:#5b3a99}
+.b{font-weight:700;margin:0 0 .25rem}pre{background:#f1f1f1;padding:.6rem;overflow-x:auto;white-space:pre-wrap;border-radius:4px;margin:.4rem 0}
+dt{font-weight:700;margin-top:.6rem}dd{margin:0}summary{cursor:pointer;font-weight:600;padding:.3rem 0}
+.note{background:#f6f3e4;border:1px solid #8a7a2e;padding:.6rem .9rem;border-radius:6px}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{border:1px solid #767676;padding:.5rem .75rem;text-align:left}th{background:#f5f5f5}
+:focus-visible{outline:3px solid #0b3d91;outline-offset:2px}</style>
+</head>
+<body>
+<main>
+<h1>Accessibility report: Modal dialog</h1>
+<p class="meta">Target route: <code>#/disclosure/dialog</code> &middot; Pipeline: axe-core 4.10.2 + Playwright Transition Runner &middot; State evaluated: dialog open</p>
+<h2>Summary</h2>
+<ul class="sum">
+<li>Failed (automated DOM scan): <b>1</b></li>
+<li>Failed (state &amp; transition check): <b>1</b></li>
+<li>Needs human review: <b>0</b></li>
+</ul>
+<p>Select "Show full detail" under any finding to view diagnostic evidence, affected markup, and an example fix.</p>
+<h2>Findings</h2>
+<section class="f fail">
+<p class="b">Failed (automated DOM scan) &middot; Severity: Serious</p>
+<h3>The dialog has no accessible name</h3>
+<p><b>Who is affected:</b> Screen reader users hear that a dialog opened, but are not told its title or purpose.</p>
+<p><b>Standard:</b> <a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html">WCAG 4.1.2 Name, Role, Value</a></p>
+<details>
+<summary>Show full detail</summary>
+<dl>
+<dt>Test action</dt>
+<dd>Activated the trigger button to open the modal dialog and ran an automated DOM scan on the open state.</dd>
+<dt>Expected behavior</dt>
+<dd>The dialog container exposes an accessible name (such as "Profile settings") via <code>aria-labelledby</code> or <code>aria-label</code>.</dd>
+<dt>Actual behavior</dt>
+<dd>axe-core rule <code>aria-dialog-name</code> failed because the <code>role="dialog"</code> element has no accessible name attribute.</dd>
+<dt>Expected screen reader speech</dt>
+<dd><code>"Profile settings, dialog"</code> (inferred from accessibility tree)</dd>
+<dt>Affected element</dt>
+<dd><pre>&lt;div role="dialog" class="dialog" data-testid="dialog"&gt;</pre></dd>
+<dt>Suggested fix (example)</dt>
+<dd>Add <code>aria-labelledby</code> on the dialog container pointing to the <code>id</code> of the dialog's visible heading element.</dd>
+<dt>Detection source</dt>
+<dd>Automated DOM scan: axe-core 4.10.2 (rule: <code>aria-dialog-name</code>).</dd>
+</dl>
+</details>
+</section>
+<section class="f obs">
+<p class="b">Failed (state &amp; transition check) &middot; Severity: Critical</p>
+<h3>Keyboard focus does not move into the dialog, and Escape does not close it</h3>
+<p><b>Who is affected:</b> Keyboard-only and screen reader users remain focused on the background page behind the open overlay and cannot dismiss the dialog with standard keyboard shortcuts.</p>
+<p><b>Standard:</b> <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html">WCAG 2.4.3 Focus Order</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">WCAG 2.1.1 Keyboard</a></p>
+<details>
+<summary>Show full detail</summary>
+<dl>
+<dt>Test action</dt>
+<dd>Activated the dialog trigger button via keyboard, pressed Tab to test focus containment, and pressed Escape to test dismissal.</dd>
+<dt>Expected behavior</dt>
+<dd>Focus moves inside the dialog when opened, Tab cycles only among controls inside the dialog, pressing Escape closes the dialog, and focus returns to the trigger button.</dd>
+<dt>Actual behavior</dt>
+<dd>Focus remained outside the dialog container after opening, allowing Tab navigation to reach background elements. Pressing Escape did not close the dialog, and <code>aria-modal="true"</code> is missing from the container.</dd>
+<dt>Affected element</dt>
+<dd><pre>&lt;div role="dialog" class="dialog" data-testid="dialog"&gt;</pre></dd>
+<dt>Suggested fix (example)</dt>
+<dd>Add <code>aria-modal="true"</code>, move focus to the first interactive control inside the dialog on open, trap Tab focus within the dialog boundary, bind the <code>Escape</code> key to close the dialog, and return focus to the invoking button on close.</dd>
+<dt>Detection source</dt>
+<dd>Automated E2E transition check: Playwright focus-tracking and keyboard interaction runner (not detectable by single-state DOM scans).</dd>
+</dl>
+</details>
+</section>
+<h2>Pipeline coverage and automated testing limits</h2>
+<div class="note">
+<p><b>A report with zero automated failures does not guarantee the page is accessible.</b> Automated checks evaluate programmatic rules and state transitions, while human judgment is required to verify meaning and assistive technology usability.</p>
+<ul>
+<li><b>Static DOM analysis:</b> axe-core 4.10.2 scanned the rendered DOM in each reached application state.</li>
+<li><b>State &amp; transition checks:</b> Playwright executed keyboard interactions (Tab, Enter, Space, Escape) and evaluated focus management and ARIA state changes across transitions.</li>
+<li><b>Screen reader speech:</b> Expected announcements are inferred from the browser accessibility tree; live screen reader audio (e.g., NVDA) was not recorded in this headless run.</li>
+<li><b>Filtered noise:</b> Inconclusive static items on decorative <code>aria-hidden="true"</code> glyphs were suppressed from actionable findings.</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
