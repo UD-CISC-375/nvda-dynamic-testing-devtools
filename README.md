@@ -9,7 +9,7 @@ Anything that deals with both repos lives here, and anything only one repo needs
 
 ## Guides
 
-- [Docker Compose guide](docs/docker-compose-guide.md): run the framework's tests against the site, using your local copies or branches from GitHub. Start with its Current Status section.
+- [Docker Compose guide](docs/docker-compose-guide.md): run the framework's tests against the site, using your local copies or branches from GitHub. Start with the notice and Current Status section at its top.
 - [Branching convention guide](docs/branching-convention-guide.md): how branches are structured and named across the class's repos.
 
 ## Quick start
@@ -29,8 +29,10 @@ WS= FW= docker compose up
 
 *Windows*
 ```powershell
-$env:WS=""; $env:FW=""; docker compose up
+$env:WS="main"; $env:FW="main"; docker compose up
 ```
+
+On Windows, use `main` rather than `""`: PowerShell deletes a variable that is set to `""`, so you would get your local copies instead.
 
 When the log says `Serving HTML report`, open:
 
